@@ -18,16 +18,28 @@ const CALL =
 
 const OUT_PATH = "/output/entry.txt";
 
+function buildCall(): string {
+  // One call, two sentences: the forecast + thesis, then the invalidation.
+  const text = CALL;
+  // Exactly two sentences: two terminal periods, both sentence-ending.
+  const sentences = text.split(/(?<=[.!?])\s+/);
+  if (sentences.length !== 2) {
+    throw new Error(`entry must be two sentences, got ${sentences.length}`);
+  }
+  return text;
+}
+
 function main(): void {
-  const chars = [...CALL].length;
+  const text = buildCall();
+  const chars = [...text].length;
   if (chars < 1 || chars > 300) {
     throw new Error(`entry must be 1-300 characters, got ${chars}`);
   }
-  if (CALL.trim().length === 0) {
+  if (text.trim().length === 0) {
     throw new Error("entry must not be only whitespace");
   }
   mkdirSync("/output", { recursive: true });
-  writeFileSync(OUT_PATH, CALL, "utf8");
+  writeFileSync(OUT_PATH, text, "utf8");
   console.log(`Wrote ${chars} characters to ${OUT_PATH}`);
 }
 
